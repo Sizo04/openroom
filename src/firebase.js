@@ -3,12 +3,12 @@ import "firebase/compat/firestore";
 import "firebase/compat/auth";
 
 firebase.initializeApp({
-  apiKey: "AIzaSyBPlXterTYHA8h8gDpWJ16ksyQ-NjR_-Ic",
-  authDomain: "openroom-ef692.firebaseapp.com",
-  projectId: "openroom-ef692",
-  storageBucket: "openroom-ef692.firebasestorage.app",
-  messagingSenderId: "244474317250",
-  appId: "1:244474317250:web:bf1e6209ec380581f3ee5b",
+  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+  authDomain: process.env.REACT_APP_FIREBASE_AUTH_KEY,
+  projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.REACT_APP_FIREBASE_SENDER_ID,
+  appId: process.env.REACT_APP_FIREBASE_API_ID,
 });
 
 export const auth = firebase.auth();

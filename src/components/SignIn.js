@@ -3,6 +3,20 @@ import "firebase/compat/auth";
 import { auth } from "../firebase";
 
 export const SignIn = () => {
+  const navigate = useNavigate();
+
+  // Handle return from redirect (for Mac/extension-blocked popups)
+  useEffect(() => {
+    auth
+      .getRedirectResult()
+      .then((result) => {
+        if (result && result.user) {
+          navigate("/dashboard");
+        }
+      })
+      .catch(console.error);
+  }, []);
+
   const signInWithGoogle = async () => {
     const provider = new firebase.auth.GoogleAuthProvider();
     try {

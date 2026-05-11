@@ -360,3 +360,9 @@ img {
   padding: 0;
   border-radius: 0;
 }
+
+.messages-container {
+  height: calc(100vh - 50px);
+  overflow-y: auto;
+  padding-bottom: 80px;
+}

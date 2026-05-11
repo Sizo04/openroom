@@ -5,7 +5,15 @@ import { auth } from "../firebase";
 export const SignIn = () => {
   const signInWithGoogle = async () => {
     const provider = new firebase.auth.GoogleAuthProvider();
-    await auth.signInWithPopup(provider);
+    try {
+      await auth.signInWithPopup(provider);
+    } catch (error) {
+      if (error.code === "auth/popup-blocked") {
+        await auth.signInWithRedirect(provider);
+      } else {
+        throw error;
+      }
+    }
   };
 
   return (

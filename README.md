@@ -1,4 +1,4 @@
-# OpenRoom 💬
+# OpenRoom 💬 - https://openroom-beta.vercel.app/
 
 OpenRoom is a real-time global chat application built with React and Firebase.  
 Users can authenticate with Google, send messages instantly, and communicate in a shared public chat room.
@@ -32,5 +32,5 @@ Users can authenticate with Google, send messages instantly, and communicate in 
 Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/openroom.git
+git clone https://github.com/Sizo04/openroom
 ```

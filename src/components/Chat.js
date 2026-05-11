@@ -1,29 +1,55 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect, useMemo } from "react";
 import { auth, db } from "../firebase";
-import { collection, query, orderBy, limit, addDoc } from "firebase/firestore";
-import { useCollectionData } from "react-firebase-hooks/firestore";
+import {
+  collection,
+  query,
+  orderBy,
+  addDoc,
+  serverTimestamp,
+} from "firebase/firestore";
+import { useCollection } from "react-firebase-hooks/firestore";
 import { signOut as firebaseSignOut } from "firebase/auth";
 import ChatMessage from "./ChatMessage";
-import firebase from "firebase/compat/app";
 
 export const Chat = () => {
   const messagesRef = collection(db, "messages");
 
-  const messagesQuery = query(messagesRef, orderBy("createdAt"), limit(25));
+  const messagesQuery = query(messagesRef, orderBy("createdAt", "asc"));
 
-  const [messages, loading, error] = useCollectionData(messagesQuery);
+  const [snapshot, loading, error] = useCollection(messagesQuery);
+
+  const messages = useMemo(() => {
+    return (
+      snapshot?.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      })) || []
+    );
+  }, [snapshot]);
 
   const [formValue, setFormValue] = useState("");
 
+  const lastMsg = useRef(null);
+
+  useEffect(() => {
+    lastMsg.current?.scrollIntoView({
+      behavior: "smooth",
+    });
+  }, [messages]);
+
   const sendMessage = async (e) => {
     e.preventDefault();
-    const { uid, photoURL } = auth.currentUser;
+
+    if (!formValue.trim("")) return;
+
+    const { uid, photoURL, displayName } = auth.currentUser;
 
     await addDoc(messagesRef, {
       text: formValue,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      createdAt: serverTimestamp(),
       uid,
-      photoURL,
+      photoURL: photoURL || null,
+      displayName: displayName || "Anonymous",
     });
 
     setFormValue("");
@@ -32,10 +58,13 @@ export const Chat = () => {
   const signOut = () => firebaseSignOut(auth);
 
   if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error.message}</p>;
+
+  if (error) {
+    return <p>Error: {error.message}</p>;
+  }
 
   return (
-    <>
+    <div className="chat-wrapper">
       <header>
         <div className="header-logo">
           <div className="logo-dot" />
@@ -45,6 +74,7 @@ export const Chat = () => {
         {auth.currentUser && (
           <div className="header-user">
             <span className="user-name">{auth.currentUser.displayName}</span>
+
             <div className="avatar">
               {auth.currentUser.photoURL ? (
                 <img
@@ -56,13 +86,15 @@ export const Chat = () => {
                 auth.currentUser.displayName?.charAt(0).toUpperCase()
               )}
             </div>
+
             <button className="sign-out-btn" onClick={signOut}>
               Sign out
             </button>
           </div>
         )}
       </header>
-      <div>
+
+      <div className="messages-container">
         {messages.map((message, index) => {
           const previousMessage = messages[index - 1];
 
@@ -74,15 +106,19 @@ export const Chat = () => {
             />
           );
         })}
+
+        <div ref={lastMsg} />
       </div>
-      <form onSubmit={sendMessage}>
+
+      <form onSubmit={sendMessage} className="chat-form">
         <input
           value={formValue}
           onChange={(e) => setFormValue(e.target.value)}
           placeholder="Message..."
-        ></input>
-        <button type="submit"> Send</button>
+        />
+
+        <button type="submit">Send</button>
       </form>
-    </>
+    </div>
   );
 };

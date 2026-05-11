@@ -11,16 +11,26 @@ const ChatMessage = ({ message, previousMessage }) => {
 
   return (
     <div className={`message ${messageSender} ${grouped ? "grouped" : ""}`}>
-      {showAvatar &&
-        (photoURL ? (
-          <img src={photoURL} alt={displayName} referrerPolicy="no-referrer" />
-        ) : (
-          <div className="avatar-fallback">
-            {displayName?.charAt(0).toUpperCase()}
-          </div>
-        ))}
+      <div className="avatar-and-name">
+        {showAvatar && (
+          <>
+            <span className="message-user-name">{displayName}</span>
 
-      <p>{text}</p>
+            {photoURL ? (
+              <img
+                src={photoURL}
+                alt={displayName}
+                referrerPolicy="no-referrer"
+              />
+            ) : (
+              <div className="avatar-fallback">
+                {displayName?.charAt(0).toUpperCase()}
+              </div>
+            )}
+          </>
+        )}
+      </div>
+      <p className="text-message">{text}</p>
     </div>
   );
 };

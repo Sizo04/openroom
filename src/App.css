@@ -219,7 +219,7 @@ li {
   list-style: none;
 }
 
-p {
+.text-message {
   max-width: 480px;
   margin-bottom: 2px;
   line-height: 1.5;
@@ -231,9 +231,21 @@ p {
   font-size: 0.9375rem;
 }
 
+.avatar-and-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.message-user-name {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
 .message {
   display: flex;
-  align-items: flex-end;
+
   gap: 6px;
 }
 
@@ -254,21 +266,21 @@ p {
   flex-direction: row-reverse;
 }
 
-.sent p {
+.sent .text-message {
   color: #ffffff;
   background: #1a1a1a;
   align-self: flex-end;
   border-bottom-right-radius: 4px;
 }
 
-.received p {
+.received .text-message {
   background: #ffffff;
   color: #1a1a1a;
   border: 1px solid #ebebeb;
   border-bottom-left-radius: 4px;
 }
 
-.grouped p {
+.grouped .text-message {
   border-radius: 18px;
 }
 
